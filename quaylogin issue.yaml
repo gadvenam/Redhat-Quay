@@ -1,0 +1,10 @@
+$ oc exec -it quay-database-pod-name -- psql
+# List databases
+\l
+# Connect to Quay database
+\c "quay-database-name"
+# Reset the login attempt counter
+UPDATE "user" SET invalid_login_attempts = 0 WHERE username = 'your_username';
+It is also possible to set a completely new password for quayadmin user following the steps mentioned in this KB article:
+
+https://access.redhat.com/solutions/6964805
